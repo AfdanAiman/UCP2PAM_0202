@@ -2,5 +2,5 @@
     <string name="app_name">TernakKU</string>
     <string name="app_tagline">Manajemen Katalog Peternakan Digital</string>
     <string name="login_title">Masuk ke TernakKU</string>
-
+    <string name="register_title">Daftar Akun Baru</string>
 </resources>
