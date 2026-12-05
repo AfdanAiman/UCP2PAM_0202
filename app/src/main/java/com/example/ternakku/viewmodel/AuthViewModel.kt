@@ -48,13 +48,7 @@ class AuthViewModel(
         }
 
         viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    isLoading = true,
-                    errorMessage = null,
-                    successMessage = null
-                )
-            }
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, successMessage = null) }
             when (val result = repository.login(cleanEmail, password)) {
                 is ApiResult.Success -> {
                     _uiState.update {
@@ -66,7 +60,6 @@ class AuthViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -76,7 +69,6 @@ class AuthViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -90,4 +82,72 @@ class AuthViewModel(
         }
     }
 
+    fun register(username: String, email: String, password: String) {
+        val cleanUsername = username.trim()
+        val cleanEmail = email.trim()
+
+        if (cleanUsername.isBlank() || cleanEmail.isBlank() || password.isBlank()) {
+            _uiState.update { it.copy(errorMessage = "Semua kolom wajib diisi.") }
+            return
+        }
+        if (password.length < 6) {
+            _uiState.update { it.copy(errorMessage = "Password minimal 6 karakter.") }
+            return
+        }
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    registerSuccess = false,
+                    errorMessage = null,
+                    successMessage = null
+                )
+            }
+            when (val result = repository.register(cleanUsername, cleanEmail, password)) {
+                is ApiResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            registerSuccess = true,
+                            successMessage = result.data.message ?: "Registrasi berhasil. Silakan login."
+                        )
+                    }
+                }
+                is ApiResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            registerSuccess = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+                is ApiResult.Unauthorized -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            registerSuccess = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun logout() {
+        repository.logout()
+        _uiState.update {
+            AuthUiState(isLoggedIn = false, username = "")
+        }
+    }
+
+    fun resetRegisterState() {
+        _uiState.update { it.copy(registerSuccess = false) }
+    }
+
+    fun clearMessages() {
+        _uiState.update { it.copy(errorMessage = null, successMessage = null) }
+    }
 }
