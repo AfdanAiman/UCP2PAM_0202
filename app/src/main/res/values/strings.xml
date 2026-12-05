@@ -26,5 +26,7 @@
     <string name="label_tanggal_lahir">Tanggal Lahir (YYYY-MM-DD)</string>
     <string name="label_harga">Harga (Rp)</string>
     <string name="label_status">Status</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_update">Perbarui</string>
 
 </resources>
