@@ -1,6 +1,8 @@
 package com.example.ternakku.data.remote
 
 import com.example.ternakku.data.model.AuthResponse
+import com.example.ternakku.data.model.HewanDetailResponse
+import com.example.ternakku.data.model.HewanListResponse
 
 import com.example.ternakku.data.model.LoginRequest
 
@@ -8,8 +10,11 @@ import com.example.ternakku.data.model.RegisterRequest
 import retrofit2.Response
 import retrofit2.http.Body
 
+import retrofit2.http.GET
 import retrofit2.http.POST
 
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ApiService {
 
@@ -20,4 +25,16 @@ interface ApiService {
     @POST("api/v1/auth/login")
     suspend fun login(@Body request: LoginRequest): Response<AuthResponse>
 
-    }
+    // Hewan CRUD + Search Endpoints
+    @GET("api/v1/hewan")
+    suspend fun getAllHewan(
+        @Query("search") search: String? = null
+    ): Response<HewanListResponse>
+
+    @GET("api/v1/hewan/{id}")
+    suspend fun getHewanById(
+        @Path("id") id: Int
+    ): Response<HewanDetailResponse>
+
+
+}
