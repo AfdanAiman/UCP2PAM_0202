@@ -17,5 +17,6 @@
     <string name="filter_all">Semua</string>
     <string name="filter_available">Tersedia</string>
     <string name="filter_sold">Terjual</string>
-
+    <string name="empty_catalog">Belum ada data hewan ternak.</string>
+    <string name="retry">Coba Lagi</string>
 </resources>
