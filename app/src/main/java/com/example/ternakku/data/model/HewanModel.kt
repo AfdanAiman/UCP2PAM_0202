@@ -1,2 +1,13 @@
 package com.example.ternakku.data.model
 
+import com.google.gson.annotations.SerializedName
+
+data class HewanDto(
+    @SerializedName("id") val id: Int = 0,
+    @SerializedName("nama_hewan") val namaHewan: String = "",
+    @SerializedName("jenis_hewan") val jenisHewan: String = "",
+    @SerializedName("tanggal_lahir") val tanggalLahir: String? = null,
+    @SerializedName("harga") val harga: Long = 0L,
+    @SerializedName("status") val status: String = "Tersedia"
+)
+
