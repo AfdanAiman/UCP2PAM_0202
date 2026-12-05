@@ -3,16 +3,16 @@ package com.example.ternakku.data.remote
 import com.example.ternakku.data.model.AuthResponse
 import com.example.ternakku.data.model.HewanDetailResponse
 import com.example.ternakku.data.model.HewanListResponse
-
+import com.example.ternakku.data.model.HewanRequest
 import com.example.ternakku.data.model.LoginRequest
-
+import com.example.ternakku.data.model.MessageResponse
 import com.example.ternakku.data.model.RegisterRequest
 import retrofit2.Response
 import retrofit2.http.Body
-
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
-
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -36,5 +36,19 @@ interface ApiService {
         @Path("id") id: Int
     ): Response<HewanDetailResponse>
 
+    @POST("api/v1/hewan")
+    suspend fun createHewan(
+        @Body request: HewanRequest
+    ): Response<HewanDetailResponse>
 
+    @PUT("api/v1/hewan/{id}")
+    suspend fun updateHewan(
+        @Path("id") id: Int,
+        @Body request: HewanRequest
+    ): Response<HewanDetailResponse>
+
+    @DELETE("api/v1/hewan/{id}")
+    suspend fun deleteHewan(
+        @Path("id") id: Int
+    ): Response<MessageResponse>
 }
