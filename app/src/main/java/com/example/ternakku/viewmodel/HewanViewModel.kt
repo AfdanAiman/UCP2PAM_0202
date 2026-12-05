@@ -61,6 +61,7 @@ class HewanViewModel(
                         )
                     }
                 }
+
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -69,6 +70,7 @@ class HewanViewModel(
                         )
                     }
                 }
+
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -90,4 +92,40 @@ class HewanViewModel(
         _uiState.update { it.copy(selectedStatusFilter = status) }
     }
 
-   }
+    fun loadHewanById(id: Int) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            when (val result = repository.getHewanById(id)) {
+                is ApiResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            selectedHewan = result.data,
+                            errorMessage = null
+                        )
+                    }
+                }
+
+                is ApiResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+
+                is ApiResult.Unauthorized -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            isUnauthorized = true,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+}
