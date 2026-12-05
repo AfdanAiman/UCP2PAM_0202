@@ -5,4 +5,6 @@
     <string name="register_title">Daftar Akun Baru</string>
     <string name="label_username">Username</string>
     <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+
 </resources>
