@@ -19,3 +19,9 @@ data class AccountDto(
     @SerializedName("email") val email: String = ""
 )
 
+data class AuthResponse(
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("token") val token: String? = null,
+    @SerializedName("data") val data: AuthData? = null
+)
+
