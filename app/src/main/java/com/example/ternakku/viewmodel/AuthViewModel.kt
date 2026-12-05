@@ -1,5 +1,8 @@
 package com.example.ternakku.viewmodel
 
+import androidx.lifecycle.ViewModel
+
+import com.example.ternakku.data.repository.TernakRepository
 
 
 data class AuthUiState(
@@ -11,3 +14,8 @@ data class AuthUiState(
     val successMessage: String? = null
 )
 
+class AuthViewModel(
+    private val repository: TernakRepository
+) : ViewModel() {
+
+   }
