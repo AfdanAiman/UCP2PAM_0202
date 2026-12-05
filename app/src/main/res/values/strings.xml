@@ -31,5 +31,6 @@
     <string name="btn_edit">Edit</string>
     <string name="btn_delete">Hapus</string>
     <string name="btn_cancel">Batal</string>
-
+    <string name="delete_confirm_title">Hapus Data Hewan?</string>
+    <string name="delete_confirm_message">Data yang dihapus tidak dapat dikembalikan.</string>
 </resources>
