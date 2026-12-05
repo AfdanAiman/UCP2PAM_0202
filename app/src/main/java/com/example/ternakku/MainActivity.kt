@@ -13,22 +13,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.ternakku.ui.theme.TernakKUTheme
 
+
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.ui.navigation.AppNavHost
+
+import com.example.ternakku.viewmodel.AuthViewModel
+import com.example.ternakku.viewmodel.HewanViewModel
+import com.example.ternakku.viewmodel.ViewModelFactory
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val factory = ViewModelFactory.getInstance(applicationContext)
+
         setContent {
             TernakKUTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                val authViewModel: AuthViewModel = viewModel(factory = factory)
+                val hewanViewModel: HewanViewModel = viewModel(factory = factory)
+
+                AppNavHost(
+                    authViewModel = authViewModel,
+                    hewanViewModel = hewanViewModel
+                )
             }
         }
     }
 }
+
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
