@@ -25,3 +25,8 @@ data class AuthResponse(
     @SerializedName("data") val data: AuthData? = null
 )
 
+data class AuthData(
+    @SerializedName("token") val token: String? = null,
+    @SerializedName("account") val account: AccountDto? = null,
+    @SerializedName("user") val user: AccountDto? = null
+)
