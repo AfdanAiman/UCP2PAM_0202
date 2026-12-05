@@ -16,4 +16,6 @@
     <string name="search">Cari nama, jenis, atau status...</string>
     <string name="filter_all">Semua</string>
     <string name="filter_available">Tersedia</string>
+    <string name="filter_sold">Terjual</string>
+
 </resources>
