@@ -29,3 +29,11 @@ data class HewanDetailResponse(
     @SerializedName("data") val data: HewanDto? = null
 )
 
+data class MessageResponse(
+    @SerializedName("message") val message: String? = null
+)
+
+data class ErrorResponse(
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("error") val error: String? = null
+)
