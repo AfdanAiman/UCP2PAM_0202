@@ -1,7 +1,10 @@
 package com.example.ternakku.data.repository
 
 import com.example.ternakku.data.local.TokenManager
+import com.example.ternakku.data.model.ApiResult
+import com.example.ternakku.data.model.AuthResponse
 
+import com.example.ternakku.data.model.RegisterRequest
 import com.example.ternakku.data.remote.ApiService
 import com.google.gson.Gson
 
@@ -18,6 +21,16 @@ class TernakRepository(
 
     fun logout() {
         tokenManager.clearSession()
+    }
+
+    suspend fun register(
+        username: String,
+        email: String,
+        password: String
+    ): ApiResult<AuthResponse> {
+        return safeApiCall(handleUnauthorized = false) {
+            apiService.register(RegisterRequest(username.trim(), email.trim(), password))
+        }
     }
 
 }
