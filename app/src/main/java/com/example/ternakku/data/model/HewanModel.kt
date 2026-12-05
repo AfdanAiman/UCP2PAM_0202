@@ -11,3 +11,11 @@ data class HewanDto(
     @SerializedName("status") val status: String = "Tersedia"
 )
 
+data class HewanRequest(
+    @SerializedName("nama_hewan") val namaHewan: String,
+    @SerializedName("jenis_hewan") val jenisHewan: String,
+    @SerializedName("tanggal_lahir") val tanggalLahir: String? = null,
+    @SerializedName("harga") val harga: Long,
+    @SerializedName("status") val status: String
+)
+
