@@ -19,3 +19,13 @@ data class HewanRequest(
     @SerializedName("status") val status: String
 )
 
+data class HewanListResponse(
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("data") val data: List<HewanDto> = emptyList()
+)
+
+data class HewanDetailResponse(
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("data") val data: HewanDto? = null
+)
+
