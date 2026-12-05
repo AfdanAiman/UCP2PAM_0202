@@ -13,3 +13,9 @@ data class RegisterRequest(
     @SerializedName("password") val password: String
 )
 
+data class AccountDto(
+    @SerializedName("id") val id: Int = 0,
+    @SerializedName("username") val username: String = "",
+    @SerializedName("email") val email: String = ""
+)
+
