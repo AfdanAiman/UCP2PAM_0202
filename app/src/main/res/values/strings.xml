@@ -11,4 +11,7 @@
     <string name="btn_logout">Keluar</string>
     <string name="no_account">Belum punya akun? Daftar</string>
     <string name="have_account">Sudah punya akun? Masuk</string>
+
+    <string name="home_title">Katalog Ternak</string>
+    <string name="search">Cari nama, jenis, atau status...</string>
 </resources>
