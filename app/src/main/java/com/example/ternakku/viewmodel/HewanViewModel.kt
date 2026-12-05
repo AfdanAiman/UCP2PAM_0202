@@ -293,4 +293,31 @@ class HewanViewModel(
         }
     }
 
-   }
+    private fun validateHewanInput(
+        namaHewan: String,
+        jenisHewan: String,
+        hargaText: String
+    ): String? {
+        if (namaHewan.trim().isBlank()) return "Nama hewan wajib diisi."
+        if (jenisHewan.trim().isBlank()) return "Jenis hewan wajib diisi."
+        val harga = hargaText.trim().toLongOrNull()
+        if (harga == null || harga <= 0L) return "Harga harus berupa angka lebih dari 0."
+        return null
+    }
+
+    fun clearSelectedHewan() {
+        _uiState.update { it.copy(selectedHewan = null) }
+    }
+
+    fun resetOperationState() {
+        _uiState.update { it.copy(operationCompleted = false) }
+    }
+
+    fun resetUnauthorizedState() {
+        _uiState.update { it.copy(isUnauthorized = false) }
+    }
+
+    fun clearMessages() {
+        _uiState.update { it.copy(errorMessage = null, successMessage = null) }
+    }
+}
