@@ -30,6 +30,6 @@
     <string name="btn_update">Perbarui</string>
     <string name="btn_edit">Edit</string>
     <string name="btn_delete">Hapus</string>
-
+    <string name="btn_cancel">Batal</string>
 
 </resources>
