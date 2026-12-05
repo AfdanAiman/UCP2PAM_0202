@@ -61,7 +61,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -70,7 +69,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -105,7 +103,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -114,7 +111,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -169,7 +165,6 @@ class HewanViewModel(
                     }
                     loadAllHewan()
                 }
-
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -178,7 +173,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -235,7 +229,6 @@ class HewanViewModel(
                     }
                     loadAllHewan()
                 }
-
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -244,7 +237,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -258,4 +250,47 @@ class HewanViewModel(
         }
     }
 
-}
+    fun deleteHewan(id: Int) {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isSubmitting = true,
+                    errorMessage = null,
+                    successMessage = null,
+                    operationCompleted = false
+                )
+            }
+            when (val result = repository.deleteHewan(id)) {
+                is ApiResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            selectedHewan = null,
+                            successMessage = result.data,
+                            operationCompleted = true
+                        )
+                    }
+                    loadAllHewan()
+                }
+                is ApiResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+                is ApiResult.Unauthorized -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            isUnauthorized = true,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+   }
