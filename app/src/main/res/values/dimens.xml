@@ -2,5 +2,6 @@
 <resources>
     <dimen name="padding_xs">4dp</dimen>
     <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
 
 </resources>
