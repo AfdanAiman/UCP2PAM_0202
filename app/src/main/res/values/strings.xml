@@ -21,4 +21,6 @@
     <string name="retry">Coba Lagi</string>
     <string name="add_hewan_title">Tambah Hewan</string>
     <string name="edit_hewan_title">Edit Data Hewan</string>
+    <string name="detail_hewan_title">Detail Hewan</string>
+    <string name="label_nama_hewan">Nama Hewan</string>
 </resources>
