@@ -9,4 +9,6 @@
     <string name="btn_login">Masuk</string>
     <string name="btn_register">Daftar</string>
     <string name="btn_logout">Keluar</string>
+    <string name="no_account">Belum punya akun? Daftar</string>
+    <string name="have_account">Sudah punya akun? Masuk</string>
 </resources>
