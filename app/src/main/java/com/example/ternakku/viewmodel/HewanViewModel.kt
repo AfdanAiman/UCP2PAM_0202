@@ -61,7 +61,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -70,7 +69,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -105,7 +103,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Error -> {
                     _uiState.update {
                         it.copy(
@@ -114,7 +111,6 @@ class HewanViewModel(
                         )
                     }
                 }
-
                 is ApiResult.Unauthorized -> {
                     _uiState.update {
                         it.copy(
@@ -128,4 +124,66 @@ class HewanViewModel(
         }
     }
 
-}
+    fun createHewan(
+        namaHewan: String,
+        jenisHewan: String,
+        tanggalLahir: String,
+        hargaText: String,
+        status: String
+    ) {
+        val validationError = validateHewanInput(namaHewan, jenisHewan, hargaText)
+        if (validationError != null) {
+            _uiState.update { it.copy(errorMessage = validationError) }
+            return
+        }
+
+        val request = HewanRequest(
+            namaHewan = namaHewan.trim(),
+            jenisHewan = jenisHewan.trim(),
+            tanggalLahir = tanggalLahir.trim().ifBlank { null },
+            harga = hargaText.trim().toLong(),
+            status = status
+        )
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isSubmitting = true,
+                    errorMessage = null,
+                    successMessage = null,
+                    operationCompleted = false
+                )
+            }
+            when (val result = repository.createHewan(request)) {
+                is ApiResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            successMessage = "Data hewan berhasil ditambahkan.",
+                            operationCompleted = true
+                        )
+                    }
+                    loadAllHewan()
+                }
+                is ApiResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+                is ApiResult.Unauthorized -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            isUnauthorized = true,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    }
