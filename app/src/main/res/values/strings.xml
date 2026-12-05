@@ -23,4 +23,6 @@
     <string name="edit_hewan_title">Edit Data Hewan</string>
     <string name="detail_hewan_title">Detail Hewan</string>
     <string name="label_nama_hewan">Nama Hewan</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir (YYYY-MM-DD)</string>
+
 </resources>
