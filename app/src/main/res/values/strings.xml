@@ -4,5 +4,5 @@
     <string name="login_title">Masuk ke TernakKU</string>
     <string name="register_title">Daftar Akun Baru</string>
     <string name="label_username">Username</string>
-
+    <string name="label_email">Email</string>
 </resources>
