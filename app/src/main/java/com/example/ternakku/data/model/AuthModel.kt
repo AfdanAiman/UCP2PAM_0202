@@ -7,3 +7,9 @@ data class LoginRequest(
     @SerializedName("password") val password: String
 )
 
+data class RegisterRequest(
+    @SerializedName("username") val username: String,
+    @SerializedName("email") val email: String,
+    @SerializedName("password") val password: String
+)
+
