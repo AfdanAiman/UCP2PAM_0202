@@ -41,3 +41,53 @@ data class HewanUiState(
         }
 }
 
+class HewanViewModel(
+    private val repository: TernakRepository
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(HewanUiState())
+    val uiState: StateFlow<HewanUiState> = _uiState.asStateFlow()
+
+    fun loadAllHewan(search: String? = null) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            when (val result = repository.getAllHewan(search)) {
+                is ApiResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            hewanList = result.data,
+                            errorMessage = null
+                        )
+                    }
+                }
+                is ApiResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+                is ApiResult.Unauthorized -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            isUnauthorized = true,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun onSearchQueryChange(query: String) {
+        _uiState.update { it.copy(searchQuery = query) }
+    }
+
+    fun onStatusFilterChange(status: String) {
+        _uiState.update { it.copy(selectedStatusFilter = status) }
+    }
+
+   }
